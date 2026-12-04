@@ -1,3 +1,4 @@
+-- by dba (sys)
 CREATE ROLE manager_role;
 
 GRANT CREATE SESSION, CREATE USER, ALTER USER, GRANT ANY PRIVILEGE TO manager_role;

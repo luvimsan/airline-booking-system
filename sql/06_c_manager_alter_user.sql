@@ -1,3 +1,4 @@
+-- by manager_user
 ALTER USER user2 IDENTIFIED BY User2_456;
 
 ALTER USER user2 ACCOUNT LOCK;

@@ -1,2 +1,0 @@
--- by user1
-GRANT CREATE SESSION TO user2;

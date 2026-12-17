@@ -1,5 +1,4 @@
 -- by user1
--- Part (f): processing/reporting block for Bookings
 SET SERVEROUTPUT ON
 SET LINESIZE 200
 SET PAGESIZE 100

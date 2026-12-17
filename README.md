@@ -67,22 +67,19 @@ The blocking and deadlock scripts depend on being run in separate sessions at th
 
 ## What each part covers
 
-- **a** — Custom role, manager and users, system privileges, object privileges, `ADMIN OPTION`, `GRANT OPTION`, and data dictionary verification.
-- **b** — Schema for `Flights`, `Passengers`, `Bookings`, and `Bookings_LOG` with primary keys, foreign keys, checks, uniqueness, and sample data.
-- **c** — `ALTER USER` by the manager and current session details from `V$SESSION`.
-- **d** — `avg_fare_by_destination`, `total_fare_by_passenger`, and `most_booked_flight`.
-- **e** — `create_booking` validates the flight, passenger, and available seats, raising distinct `-20001` to `-20003` errors.
-- **f** — Report block using a cursor `FOR` loop and `IF`/`ELSIF` status labels.
-- **g** — Extra join query for seats sold, seats remaining, and revenue per flight.
-- **h** — `V_Bookings_DETAILS` and `V_Bookings_SUMMARY`.
-- **i** — Row lock blocking on `Bookings`, observed through `V$SESSION`.
-- **j** — Deadlock between `Bookings` and `Flights`, ending in `ORA-00060`.
-- **k** — `AFTER INSERT OR UPDATE` trigger writing to `Bookings_LOG`.
+- **a** -> Custom role, manager and users, system privileges, object privileges, `ADMIN OPTION`, `GRANT OPTION`, and data dictionary verification.
+- **b** -> Schema for `Flights`, `Passengers`, `Bookings`, and `Bookings_LOG` with primary keys, foreign keys, checks, uniqueness, and sample data.
+- **c** -> `ALTER USER` by the manager and current session details from `V$SESSION`.
+- **d** -> `avg_fare_by_destination`, `total_fare_by_passenger`, and `most_booked_flight`.
+- **e** -> `create_booking` validates the flight, passenger, and available seats, raising distinct `-20001` to `-20003` errors.
+- **f** -> Report block using a cursor `FOR` loop and `IF`/`ELSIF` status labels.
+- **g** -> Extra join query for seats sold, seats remaining, and revenue per flight.
+- **h** -> `V_Bookings_DETAILS` and `V_Bookings_SUMMARY`.
+- **i** -> Row lock blocking on `Bookings`, observed through `V$SESSION`.
+- **j** -> Deadlock between `Bookings` and `Flights`, ending in `ORA-00060`.
+- **k** -> `AFTER INSERT OR UPDATE` trigger writing to `Bookings_LOG`.
 
 ## Notes
 
-- `00_reset.sql` drops `USER1`, `USER2`, `MANAGER_USER`, and `MANAGER_ROLE`. Run it as DBA only when you want a clean restart.
-- The sample data uses December 2026 flight dates. Flight `AB501` has only two seats so the procedure failure can be demonstrated.
-- The procedure does not commit. The calling block is responsible for `COMMIT` or `ROLLBACK`.
-- Scripts `14`–`18` leave uncommitted transactions open on purpose. Finish each demo with `COMMIT` or `ROLLBACK` so later runs are not blocked.
 - Screenshots of expected output are in `docs/images/`.
+- `00_reset.sql` drops `USER1`, `USER2`, `MANAGER_USER`, and `MANAGER_ROLE`. Run it as DBA only when you want a clean restart.

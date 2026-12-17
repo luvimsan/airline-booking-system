@@ -1,8 +1,8 @@
 -- User 2
-SELECT USER FROM dual;
+-- SELECT USER FROM dual;
 
 -- STEP 2: USER2 locks row R (Flights)
-UPDATE user1.Flights SET Price = Price WHERE FlightID = 2;
+-- UPDATE user1.Flights SET Price = Price WHERE FlightID = 2;
 
 -- >>> go to window 1 and run STEP 3 (it will hang) <<<
 
@@ -12,4 +12,4 @@ UPDATE user1.Bookings SET Fare = Fare WHERE BookingID = 101;
 -- within a few seconds one session gets:
 -- ORA-00060: deadlock detected while waiting for resource
 
-ROLLBACK;
+-- ROLLBACK;

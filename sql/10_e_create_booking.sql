@@ -1,12 +1,12 @@
 -- by user1
 -- Part (e): books a seat for a passenger on a flight
 CREATE OR REPLACE PROCEDURE create_booking (
-    p_flight_id    IN bookings.flightid%TYPE,     
-    p_passenger_id IN bookings.passengerid%TYPE    
+    p_flight_id    IN bookings.flightid%TYPE,
+    p_passenger_id IN bookings.passengerid%TYPE
 ) AS
-    v_price    flights.price%TYPE;         
-    v_capacity flights.seatcapacity%TYPE;  
-    v_count    NUMBER;                   
+    v_price    flights.price%TYPE;
+    v_capacity flights.seatcapacity%TYPE;
+    v_count    NUMBER;
 BEGIN
 
     BEGIN
